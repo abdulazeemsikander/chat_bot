@@ -1,0 +1,13 @@
+[[source]]
+url = "https://pypi.org/simple"
+verify_ssl = true
+name = "pypi"
+
+[packages]
+groq = "==1.7.0"
+python-dotenv = "==1.2.4"
+
+[dev-packages]
+
+[requires]
+python_version = "3.14"
