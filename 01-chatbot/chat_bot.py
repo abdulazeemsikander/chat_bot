@@ -20,9 +20,13 @@ def bot(message):
 
 
 def main():
-    user_input = input("Ask something: ")
-    bot_answer = bot(user_input)
-    print(bot_answer)
+    while True:
+        user_input = input("Ask something: (type "q" to terminate): ").strip().lower()
+        if user_input == "q":
+            print("Terminating the chatbot. Goodbye!")
+            break
+        bot_answer = bot(user_input)
+        print(bot_answer)
 
 
 if __name__=='__main__':
