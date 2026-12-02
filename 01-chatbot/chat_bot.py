@@ -19,33 +19,64 @@ messages=[
             Give short and helpful answers.'''}
 ]
 
-def bot(message):
-    messages.append({'role': 'user', 'content': message})
-    response = llm.chat.completions.create(
-        model='openai/gpt-oss-120b',
-        messages=messages
-    )
-    response_text = response.choices[0].message.content
-    messages.append({'role': 'assistant', 'content': response_text})   #storing history
-    return response_text
+total_tokens = 0
 
 EXIT_WORDS = {"q", "quit", "exit", "bye", "see you"}
 
-def chat():
-    while True:
-        print("\n")
-        user_input = input("Ask something (type 'q' to terminate): ")
-        command = user_input.strip().lower()
-        print("\n")
-        if command in EXIT_WORDS:
-            print("Terminating the chatbot. Goodbye!")
-            break
-        bot_answer = bot(user_input)
-        print(bot_answer)
+
+class ChatBot:
+    def __init__(self):
+        self.llm = OpenAI(
+            api_key=os.getenv('GROQ_API_KEY'),
+            base_url='https://api.groq.com/openai/v1'
+        )
+
+        self.messages=[
+        {'role': 'user', 
+        'content': '''You are a helpful Assistant. Your name is Awara Chatbot. 
+        Introduce yourself in the first message. 
+        Give short and helpful answers.'''}
+        ]       
+
+        self.total_tokens = 0
+    
+    def bot(self, message):
+
+        self.messages.append({'role': 'user', 'content': message})
+        
+        response = self.llm.chat.completions.create(
+            model='openai/gpt-oss-120b',
+            messages=messages
+        )
+        response_text = response.choices[0].message.content
+        messages.append({'role': 'assistant', 'content': response_text})
+        self.total_tokens += response.usage.total_tokens   #storing history
+        return response_text
+
+    
+
+    def chat(self):
+        while True:
+            print("\n")
+            user_input = input("Ask something (type 'q' to terminate): ")
+            command = user_input.strip().lower()
+            print("\n")
+            if command in EXIT_WORDS:
+                print("Terminating the chatbot. Goodbye!")
+                break
+            bot_answer = self.bot(user_input)
+            print(bot_answer)
+
+    def report(self):
+        for message in self.messages:
+            print(message)
+        print(f"\nConsumed Tokens: {self.total_tokens}")
 
 
 def main():
- chat()
+    bot = ChatBot()
+    bot.chat()
+    bot.report()
 
 if __name__=='__main__':
     main()
