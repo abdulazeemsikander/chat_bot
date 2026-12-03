@@ -39,6 +39,8 @@ class ChatBot:
         ]       
 
         self.total_tokens = 0
+        self.input_tokens = 0
+        self.output_tokens = 0
     
     def bot(self, message):
 
@@ -46,11 +48,13 @@ class ChatBot:
         
         response = self.llm.chat.completions.create(
             model='openai/gpt-oss-120b',
-            messages=messages
+            messages=self.messages
         )
         response_text = response.choices[0].message.content
-        messages.append({'role': 'assistant', 'content': response_text})
+        self.messages.append({'role': 'assistant', 'content': response_text})
         self.total_tokens += response.usage.total_tokens   #storing history
+        self.input_tokens += response.usage.prompt_tokens   #storing history
+        self.output_tokens += response.usage.completion_tokens   #storing history
         return response_text
 
     
@@ -71,6 +75,7 @@ class ChatBot:
         for message in self.messages:
             print(message)
         print(f"\nConsumed Tokens: {self.total_tokens}")
+        print(f"Estimated Cost: ${(self.input_tokens * 0.05 + self.output_tokens * 0.08) / 1_000_000:.6f}")
 
 
 def main():
