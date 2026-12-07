@@ -6,15 +6,6 @@ from openai import OpenAI, OpenAIError
 
 load_dotenv()
 
-api_key = os.getenv("GROQ_API_KEY")
-if not api_key:
-    raise RuntimeError("Set GROQ_API_KEY in the environment or in a .env file.")
-
-client = OpenAI(
-    api_key=api_key,
-    base_url="https://api.groq.com/openai/v1",
-)
-
 SYSTEM_PROMPT = (
     "You are a helpful assistant named Awara Chatbot. "
     "Introduce yourself in the first message and give short, helpful answers."
@@ -27,6 +18,9 @@ MAX_HISTORY_MESSAGES = 12
 def respond(message: str, history: list[dict[str, str]]) -> str:
     if len(message) > MAX_MESSAGE_LENGTH:
         raise gr.Error(f"Please keep messages to {MAX_MESSAGE_LENGTH} characters or fewer.")
+    api_key = os.getenv("GROQ_API_KEY")
+    if not api_key:
+        raise gr.Error("The demo is not configured yet. Add GROQ_API_KEY as a Space secret.")
 
     messages = [{"role": "system", "content": SYSTEM_PROMPT}]
     for item in history[-MAX_HISTORY_MESSAGES:]:
@@ -35,6 +29,10 @@ def respond(message: str, history: list[dict[str, str]]) -> str:
     messages.append({"role": "user", "content": message})
 
     try:
+        client = OpenAI(
+            api_key=api_key,
+            base_url="https://api.groq.com/openai/v1",
+        )
         response = client.chat.completions.create(model=MODEL, messages=messages)
     except OpenAIError as error:
         raise gr.Error(f"The Groq request failed: {error}") from error
