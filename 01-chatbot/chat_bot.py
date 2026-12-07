@@ -76,7 +76,11 @@ class ChatBot:
             if(token_count > 10):  #Adding limit to the number of tokens in the input message
                 print(f"Your input has {token_count} tokens, which exceeds the limit of 10 tokens. Please enter a shorter message.")
                 continue
-            print(token_count)
+
+            if(self.total_tokens > 300):  #Adding limit to the number of tokens in the conversation history
+                print(f"Unfortunately, the total tokens consumed: {self.total_tokens}. This exceeds the limit of 300 tokens. Please start a new conversation.")
+                break
+
             bot_answer = self.bot(user_input)
             print(bot_answer)
 
