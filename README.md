@@ -59,6 +59,8 @@ Open the local URL printed by Gradio (typically `http://127.0.0.1:7860`).
 
 ### Host a public demo on Hugging Face Spaces
 
+**Hosting note:** Hugging Face currently requires a Pro subscription to run a Gradio Space on the `cpu-basic` hardware. Check the current plan and pricing before creating the Space.
+
 1. Create a new [Hugging Face Space](https://huggingface.co/new-space) and select **Gradio** as its SDK.
 2. Add `app.py` and `requirements.txt` from this repository to the Space. Keep the Space's generated README metadata file.
 3. In the Space's **Settings → Variables and secrets**, add `GROQ_API_KEY` as a **secret**.
