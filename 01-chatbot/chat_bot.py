@@ -49,16 +49,17 @@ class ChatBot:
 
         self.messages.append({'role': 'user', 'content': message})
         
-        response = self.llm.chat.completions.create(
-            model='openai/gpt-oss-120b',
-            messages=self.messages
-            stream=True
-        )
-        response_text = response.choices[0].message.content
-        self.messages.append({'role': 'assistant', 'content': response_text})
-        self.total_tokens += response.usage.total_tokens   #storing history
-        self.input_tokens += response.usage.prompt_tokens   #storing history
-        self.output_tokens += response.usage.completion_tokens   #storing history
+#        response = self.llm.chat.completions.create(
+#            model='openai/gpt-oss-120b',
+#            messages=self.messages
+#            stream=True
+#        )
+#        response_text = response.choices[0].message.content
+#        self.messages.append({'role': 'assistant', 'content': response_text})
+#        self.total_tokens += response.usage.total_tokens   #storing history
+#        self.input_tokens += response.usage.prompt_tokens   #storing history
+#        self.output_tokens += response.usage.completion_tokens   #storing history
+       
         return response_text
 
     

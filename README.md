@@ -2,6 +2,12 @@
 
 A conversational assistant powered by Groq. Try it from the command line locally or launch the browser interface as a Hugging Face Space.
 
+## 👀 Demo Preview
+
+![Animated preview of the Awara Chatbot interface](assets/awara-chatbot-demo.gif)
+
+*This is a mocked UI preview with an illustrative response; it makes no live API requests.*
+
 ---
 
 ## ✨ Features
