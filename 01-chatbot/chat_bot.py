@@ -3,6 +3,9 @@ from email.mime import message
 import dotenv
 import os
 from openai import OpenAI
+import tiktoken
+from transformers import AutoTokenizer
+
 
 
 dotenv.load_dotenv()
@@ -60,6 +63,7 @@ class ChatBot:
     
 
     def chat(self):
+        encoding = AutoTokenizer.from_pretrained('meta-llama/Meta-Llama-3-8B')
         while True:
             print("\n")
             user_input = input("Ask something (type 'q' to terminate): ")
@@ -68,6 +72,11 @@ class ChatBot:
             if command in EXIT_WORDS:
                 print("Terminating the chatbot. Goodbye!")
                 break
+            token_count = len(encoding.encode(user_input))
+            if(token_count > 10):  #Adding limit to the number of tokens in the input message
+                print(f"Your input has {token_count} tokens, which exceeds the limit of 10 tokens. Please enter a shorter message.")
+                continue
+            print(token_count)
             bot_answer = self.bot(user_input)
             print(bot_answer)
 
