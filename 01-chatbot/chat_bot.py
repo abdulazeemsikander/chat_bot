@@ -5,6 +5,7 @@ import os
 from openai import OpenAI
 import tiktoken
 from transformers import AutoTokenizer
+import time
 
 
 
@@ -46,20 +47,33 @@ class ChatBot:
         self.output_tokens = 0
     
     def bot(self, message):
-
         self.messages.append({'role': 'user', 'content': message})
+        response = self.llm.chat.completions.create(
+            model='openai/gpt-oss-120b',
+            messages=self.messages,
+            stream=True
+        )
+
+        response_text= ""
+
+        for chunk in response:
+            if chunk.choices:
+                choice = chunk.choices[0]
+                content = choice.delta.content
+                if content:
+                    print(content, end='', flush=True)
+                    response_text += content
+                    time.sleep(0.05)   
+
+            if chunk.usage is not None:
+                self.total_tokens += chunk.usage.total_tokens
+                self.input_tokens += chunk.usage.prompt_tokens
+                self.output_tokens += chunk.usage.completion_tokens
+
+        print()
         
-#        response = self.llm.chat.completions.create(
-#            model='openai/gpt-oss-120b',
-#            messages=self.messages
-#            stream=True
-#        )
-#        response_text = response.choices[0].message.content
-#        self.messages.append({'role': 'assistant', 'content': response_text})
-#        self.total_tokens += response.usage.total_tokens   #storing history
-#        self.input_tokens += response.usage.prompt_tokens   #storing history
-#        self.output_tokens += response.usage.completion_tokens   #storing history
-       
+        self.messages.append({'role': 'assistant', 'content': response_text})
+
         return response_text
 
     
@@ -83,8 +97,8 @@ class ChatBot:
                 print(f"Unfortunately, the total tokens consumed: {self.total_tokens}. This exceeds the limit of 300 tokens. Please start a new conversation.")
                 break
 
-            bot_answer = self.bot(user_input)
-            print(bot_answer)
+            self.bot(user_input)
+            
 
     def report(self):
         for message in self.messages:
