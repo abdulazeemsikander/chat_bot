@@ -1,6 +1,6 @@
 # 🤖 Awara Chatbot
 
-A simple command-line AI assistant powered by Groq. Awara Chatbot keeps conversation context during a session and reports token usage when you leave.
+A conversational assistant powered by Groq. Try it from the command line locally or launch the browser interface as a Hugging Face Space.
 
 ---
 
@@ -11,6 +11,7 @@ A simple command-line AI assistant powered by Groq. Awara Chatbot keeps conversa
 - Input limit of 10 tokenizer-counted tokens per message
 - Stops accepting new messages after conversation usage exceeds 300 tokens
 - End-of-session conversation, token usage, and estimated cost report
+- Gradio browser interface with a 500-character message limit and bounded history
 
 ---
 
@@ -46,6 +47,25 @@ pipenv run python 01-chatbot/chat_bot.py
 
 Ask a question when prompted. Enter `q`, `quit`, `exit`, `bye`, or `see you` to end the session.
 
+### Run the web interface locally
+
+With the dependencies installed and `GROQ_API_KEY` set in `.env`, run:
+
+```bash
+pipenv run python app.py
+```
+
+Open the local URL printed by Gradio (typically `http://127.0.0.1:7860`).
+
+### Host a public demo on Hugging Face Spaces
+
+1. Create a new [Hugging Face Space](https://huggingface.co/new-space) and select **Gradio** as its SDK.
+2. Add `app.py` and `requirements.txt` from this repository to the Space. Keep the Space's generated README metadata file.
+3. In the Space's **Settings → Variables and secrets**, add `GROQ_API_KEY` as a **secret**.
+4. Wait for the Space to build, then share its public URL.
+
+The API key is read by the server and is not included in the browser. A public Space lets visitors send requests using your Groq account, so monitor usage and revoke the Space secret if you stop hosting the demo.
+
 ---
 
 ## 📝 Usage Notes
@@ -55,5 +75,6 @@ Ask a question when prompted. Enter `q`, `quit`, `exit`, `bye`, or `see you` to 
 - The 300-token conversation limit is checked before each request, so the final response may take the reported total over the limit.
 - The cost shown is an estimate based on rates hard-coded in the script and may differ from current provider pricing.
 - Conversation history is kept in memory for the session and printed in the final report.
+- The web interface is a separate browser entry point; it limits each message to 500 characters and sends only the latest 12 history messages to Groq.
 
 ---
