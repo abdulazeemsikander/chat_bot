@@ -10,7 +10,7 @@ openai = "*"
 dotenv = "*"
 tiktoken = "*"
 transformers = "*"
-gradio = ">=6.0,<7.0"
+gradio = "==6.33.0"
 
 [dev-packages]
 
