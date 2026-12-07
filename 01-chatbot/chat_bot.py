@@ -52,6 +52,7 @@ class ChatBot:
         response = self.llm.chat.completions.create(
             model='openai/gpt-oss-120b',
             messages=self.messages
+            stream=True
         )
         response_text = response.choices[0].message.content
         self.messages.append({'role': 'assistant', 'content': response_text})
