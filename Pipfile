@@ -11,6 +11,8 @@ dotenv = "*"
 tiktoken = "*"
 transformers = "*"
 gradio = "==6.33.0"
+torch = "*"
+sentence-transformers = "*"
 
 [dev-packages]
 
